@@ -1,0 +1,37 @@
+# IDE and editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Dependencies (if using composer)
+/vendor/
+composer.lock
+
+# Node modules (if using npm/webpack)
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build outputs
+/dist/
+/build/
+
+# Local development
+.env
+.env.local
+.env.*.local
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+*.cache
+
+# OS files
+/.vscode
+/.vscode-insiders
+/coverage

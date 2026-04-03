@@ -1,0 +1,397 @@
+/* GCalendar Modern Styling */
+
+:root {
+    --gcalendar-primary: #0073aa;
+    --gcalendar-secondary: #f0f0f0;
+    --gcalendar-text: #333;
+    --gcalendar-border: #e0e0e0;
+    --gcalendar-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Event List Styles */
+.gcalendar-events-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.gcalendar-event-item {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    background: white;
+    border: 1px solid var(--gcalendar-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: var(--gcalendar-shadow);
+}
+
+.gcalendar-event-item:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.gcalendar-event-thumbnail {
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.gcalendar-event-image {
+    max-width: 160px;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    width: 100%;
+}
+
+.gcalendar-event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.gcalendar-event-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--gcalendar-primary);
+    text-decoration: none;
+    display: block;
+    transition: color 0.2s ease;
+    margin: 0;
+}
+
+.gcalendar-event-title:hover {
+    color: darken(var(--gcalendar-primary), 10%);
+    text-decoration: underline;
+}
+
+.gcalendar-event-excerpt {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gcalendar-event-excerpt p {
+    margin: 0;
+}
+
+.gcalendar-meta {
+    font-size: 0.85rem;
+    color: #999;
+    font-weight: 500;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Single Event Page */
+.gcalendar-event-single {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.gcalendar-event-featured-image {
+    margin-bottom: 2rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--gcalendar-shadow);
+}
+
+.gcalendar-event-featured-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    width: 100%;
+}
+
+.entry-header .entry-title {
+    color: var(--gcalendar-primary);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.gcalendar-event-meta {
+    background: var(--gcalendar-secondary);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    border-left: 4px solid var(--gcalendar-primary);
+}
+
+.gcalendar-dashboard {
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.gcalendar-dashboard h2 {
+    font-size: clamp(1.3rem, 1.8vw, 2rem);
+    margin-bottom: 1rem;
+    color: var(--gcalendar-primary);
+}
+
+.gcalendar-dashboard-section {
+    border: 1px solid var(--gcalendar-border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--gcalendar-shadow);
+}
+
+.gcalendar-dashboard-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+.gcalendar-dashboard-student .gcalendar-dashboard-section {
+    border-color: #00a651;
+}
+
+.gcalendar-dashboard-faculty .gcalendar-dashboard-section {
+    border-color: #005a87;
+}
+
+.gcalendar-dashboard-public .gcalendar-dashboard-section {
+    border-color: #e26a2c;
+}
+
+.gcalendar-event-start,
+.gcalendar-event-end,
+.gcalendar-event-location,
+.gcalendar-event-organizer,
+.gcalendar-event-ticket,
+.gcalendar-event-s3-url,
+.gcalendar-event-ical {
+    margin: 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+}
+
+.gcalendar-event-start::before,
+.gcalendar-event-end::before {
+    content: "📅";
+}
+
+.gcalendar-event-location::before {
+    content: "📍";
+}
+
+.gcalendar-event-organizer::before {
+    content: "👤";
+}
+
+.gcalendar-event-ticket::before,
+.gcalendar-event-s3-url::before,
+.gcalendar-event-ical::before {
+    content: "🔗";
+}
+
+.gcalendar-event-start a,
+.gcalendar-event-end a,
+.gcalendar-event-ticket a,
+.gcalendar-event-s3-url a,
+.gcalendar-event-ical a {
+    color: var(--gcalendar-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.gcalendar-event-start a:hover,
+.gcalendar-event-end a:hover,
+.gcalendar-event-ticket a:hover,
+.gcalendar-event-s3-url a:hover,
+.gcalendar-event-ical a:hover {
+    text-decoration: underline;
+    color: darken(var(--gcalendar-primary), 10%);
+}
+
+.entry-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--gcalendar-text);
+    margin: 2rem 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.entry-content p {
+    margin-bottom: 1rem;
+}
+
+.entry-content h2,
+.entry-content h3,
+.entry-content h4,
+.entry-content h5,
+.entry-content h6 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--gcalendar-primary);
+}
+
+.entry-content img {
+    max-width: 100%;
+    height: auto;
+    margin: 1rem 0;
+}
+
+.entry-content ul,
+.entry-content ol {
+    margin: 1rem 0;
+    padding-left: 2rem;
+}
+
+.entry-content li {
+    margin-bottom: 0.5rem;
+}
+
+/* Calendar Subscribe Form */
+#gcalendar-subscribe-form {
+    background: var(--gcalendar-secondary);
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    border: 1px solid var(--gcalendar-border);
+    box-shadow: var(--gcalendar-shadow);
+}
+
+#gcalendar-subscribe-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--gcalendar-text);
+}
+
+#gcalendar-subscribe-form input[type="email"] {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--gcalendar-border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+    box-sizing: border-box;
+}
+
+#gcalendar-subscribe-form input[type="email"]:focus {
+    outline: none;
+    border-color: var(--gcalendar-primary);
+    box-shadow: 0 0 0 3px rgba(0, 115, 170, 0.1);
+}
+
+#gcalendar-subscribe-form button {
+    background: var(--gcalendar-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+#gcalendar-subscribe-form button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#gcalendar-subscribe-message {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    display: none;
+}
+
+#gcalendar-subscribe-message p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* iCal Link */
+.gcalendar-ical-link {
+    display: inline-block;
+    background: var(--gcalendar-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    margin: 1rem 0;
+}
+
+.gcalendar-ical-link:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: var(--gcalendar-shadow);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gcalendar-event-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .entry-header .entry-title {
+        font-size: 1.5rem;
+    }
+
+    .gcalendar-event-title {
+        font-size: 1.1rem;
+    }
+
+    #gcalendar-subscribe-form {
+        padding: 1.5rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --gcalendar-text: #e0e0e0;
+        --gcalendar-border: #444;
+    }
+
+    .gcalendar-event-item {
+        background: #2a2a2a;
+    }
+
+    .gcalendar-event-excerpt {
+        color: #b0b0b0;
+    }
+
+    .gcalendar-meta {
+        color: #888;
+    }
+
+    #gcalendar-subscribe-form {
+        background: #2a2a2a;
+    }
+
+    #gcalendar-subscribe-form input[type="email"] {
+        background: #333;
+        color: #e0e0e0;
+        border-color: #555;
+    }
+
+    .entry-content {
+        color: #e0e0e0;
+    }
+}
